@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docs-and-python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify documentation files
+        shell: bash
+        run: |
+          test -f README.md
+          test -f SECURITY.md
+          test -f CONTRIBUTING.md
+          test -f CHANGELOG.md
+          test -f docs/usage.md
+          test -f docs/data-formats.md
+          test -f docs/safety.md
+
+      - name: Install package when metadata exists
+        shell: bash
+        run: |
+          python -m pip install -U pip
+          if [ -f pyproject.toml ] || [ -f setup.py ]; then
+            python -m pip install -e ".[dev]" || python -m pip install -e .
+          else
+            echo "No package metadata found yet; skipping install."
+          fi
+
+      - name: Run lint
+        shell: bash
+        run: |
+          if [ -f pyproject.toml ]; then
+            python -m ruff check .
+          else
+            echo "No package metadata found yet; skipping lint."
+          fi
+
+      - name: Run tests when present
+        shell: bash
+        run: |
+          if [ -d tests ]; then
+            python -m pytest
+          else
+            echo "No tests directory found yet; skipping tests."
+          fi

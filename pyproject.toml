@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mpcviz"
+version = "0.1.0"
+description = "Offline Dash + Plotly visual debugger for MPC and NMPC run logs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "MPCViz Contributors" }
+]
+keywords = ["mpc", "nmpc", "control", "dash", "plotly", "visualization"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Web Environment",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+  "dash>=2.17",
+  "jinja2>=3.1",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "plotly>=5.22",
+  "pydantic>=2.7",
+  "typer>=0.12",
+  "rich>=13.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/kitty-violet/mpcviz"
+Issues = "https://github.com/kitty-violet/mpcviz/issues"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+mpcviz = "mpcviz.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mpcviz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
