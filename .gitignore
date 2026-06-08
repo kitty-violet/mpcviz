@@ -26,6 +26,9 @@ node_modules/
 bin/
 obj/
 artifacts/
+reports/
+report.html
+report.md
 *.log
 *.bak
 *.bak_*
